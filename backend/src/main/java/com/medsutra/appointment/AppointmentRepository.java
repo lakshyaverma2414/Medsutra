@@ -1,0 +1,4 @@
+package com.medsutra.appointment;
+import org.springframework.data.jpa.repository.JpaRepository; import java.util.*;
+public interface AppointmentRepository extends JpaRepository<Appointment, Integer> {List<Appointment> findByHospitalIdOrderByAppointmentDateAscAppointmentTimeAsc(Integer hospitalId); List<Appointment> findByHospitalIdAndAppointmentDate(Integer hospitalId,java.time.LocalDate date); List<Appointment> findByHospitalIdAndDoctorId(Integer hospitalId,Integer doctorId); List<Appointment> findByHospitalIdAndDoctorIdAndAppointmentDate(Integer hospitalId,Integer doctorId,java.time.LocalDate date); List<Appointment> findByHospitalIdAndPatientIdOrderByAppointmentDateDesc(Integer hospitalId,Integer patientId); List<Appointment> findByHospitalIdAndDoctorIdAndAppointmentDateAndAppointmentTimeAndStatusNot(Integer hospitalId,Integer doctorId,java.time.LocalDate date,java.time.LocalTime time,String status);
+}

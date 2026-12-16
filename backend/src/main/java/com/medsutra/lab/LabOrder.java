@@ -1,0 +1,3 @@
+package com.medsutra.lab;
+import jakarta.persistence.*; import lombok.*; import java.time.*;
+@Entity @Table(name="lab_order") @Getter @Setter @NoArgsConstructor public class LabOrder { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) Integer id; Integer hospitalId; Integer patientId; Integer doctorId; String testCode; String testName; String priority="NORMAL"; String status="ORDERED"; String sampleStatus="PENDING"; String sampleId; String specimenType; String collectedBy; LocalDateTime collectedAt; String processedBy; LocalDateTime processedAt; String clinicalNote; java.math.BigDecimal testPrice=java.math.BigDecimal.ZERO; Integer appointmentId; LocalDateTime orderedAt=LocalDateTime.now(); }

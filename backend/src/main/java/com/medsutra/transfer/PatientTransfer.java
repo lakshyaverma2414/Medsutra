@@ -1,0 +1,3 @@
+package com.medsutra.transfer;
+import jakarta.persistence.*; import lombok.*; import java.time.*; import java.util.Map;
+@Entity @Table(name="FeatureTransfer") @Getter @Setter @NoArgsConstructor public class PatientTransfer { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) Integer id; @Column(name="patientId") Integer patientId; @Column(name="fromHospitalId") Integer fromHospitalId; @Column(name="toHospitalId") Integer toHospitalId; String status; String progress; LocalDateTime createdAt=LocalDateTime.now(); @Transient Map<String, Object> patient; @Transient Map<String, Object> fromHospital; @Transient Map<String, Object> toHospital; }

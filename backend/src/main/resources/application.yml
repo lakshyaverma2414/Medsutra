@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: medsutra-backend
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/med_sutra}
+    username: ${DB_USER:med_sutra_user}
+    password: ${DB_PASSWORD:med_sutra_password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        globally_quoted_identifiers: true
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:3000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-secret-in-production-change-this-secret-123456789}
+    expiration-ms: ${JWT_EXPIRATION_MS:604800000}
+
+  ai:
+    triage-url: ${AI_EMERGENCY_API_URL:http://localhost:8000/triage}
+    base-url: ${AI_SERVICE_URL:http://localhost:8000}

@@ -1,0 +1,3 @@
+package com.medsutra.medical;
+import com.medsutra.common.AuthUtil; import org.springframework.security.core.Authentication; import org.springframework.web.bind.annotation.*; import java.util.*;
+@RestController @RequestMapping("/medical-records") public class MedicalRecordController {final MedicalRecordRepository r;final AuthUtil a;MedicalRecordController(MedicalRecordRepository r,AuthUtil a){this.r=r;this.a=a;} @GetMapping("/patient/{patientId}") public List<MedicalRecord> all(Authentication x,@PathVariable Integer patientId){return r.findByHospitalIdAndPatientIdOrderByVisitDateDesc(a.hospitalId(x),patientId);} @PostMapping public MedicalRecord create(Authentication x,@RequestBody MedicalRecord m){m.setId(null);m.setHospitalId(a.hospitalId(x));return r.save(m);}}
